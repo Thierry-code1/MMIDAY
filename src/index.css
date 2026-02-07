@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* JPO MMI Toulon - Design System */
+    --background: 0 0% 97%;
+    --foreground: 260 100% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 100% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 100% 8%;
+
+    /* Violet dominant */
+    --primary: 258 100% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Jaune CTA */
+    --secondary: 56 100% 50%;
+    --secondary-foreground: 260 100% 8%;
+
+    /* Cyan accent */
+    --accent: 193 100% 69%;
+    --accent-foreground: 260 100% 8%;
+
+    /* Rose */
+    --rose: 277 100% 78%;
+    --rose-foreground: 260 100% 8%;
+
+    --muted: 0 0% 92%;
+    --muted-foreground: 260 20% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 258 100% 59%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(258, 100%, 59%) 0%, hsl(277, 100%, 78%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(193, 100%, 69%) 0%, hsl(258, 100%, 59%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(56, 100%, 50%) 0%, hsl(48, 100%, 55%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(258 100% 59% / 0.15);
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.08);
+    --shadow-button: 0 4px 14px -2px hsl(258 100% 59% / 0.4);
+    --shadow-cta: 0 4px 20px -4px hsl(56 100% 50% / 0.5);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 260 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 260 20% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 260 20% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 258 100% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 56 100% 50%;
+    --secondary-foreground: 260 100% 8%;
+
+    --accent: 193 100% 69%;
+    --accent-foreground: 260 100% 8%;
+
+    --rose: 277 100% 78%;
+    --rose-foreground: 260 100% 8%;
+
+    --muted: 260 20% 18%;
+    --muted-foreground: 260 10% 60%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 20% 20%;
+    --input: 260 20% 20%;
+    --ring: 258 100% 65%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-full overflow-hidden;
+  }
+
+  #root {
+    background-color: hsl(var(--background));
+    background-image: 
+      linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent),
+      linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent);
+    background-size: 80px 80px;
+    background-attachment: fixed;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  .btn-cta {
+    @apply bg-secondary text-secondary-foreground font-bold py-4 px-8 rounded-xl;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:scale-105 active:scale-95;
+    box-shadow: var(--shadow-cta);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold py-3 px-6 rounded-lg;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:brightness-110 active:scale-95;
+    box-shadow: var(--shadow-button);
+  }
+
+  .card-gumroad {
+    @apply bg-card rounded-2xl border-2 border-border;
+    @apply transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-gumroad:hover {
+    @apply border-primary/30;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .nav-indicator {
+    @apply flex items-center gap-2 text-muted-foreground;
+    @apply transition-all duration-300;
+  }
+
+  .nav-indicator:hover {
+    @apply text-primary;
+  }
+
+  .badge-live {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full;
+    @apply bg-primary/10 text-primary font-medium text-sm;
+    @apply border border-primary/20;
+  }
+
+  .slide-container {
+    @apply absolute inset-0 flex items-center justify-center;
+    @apply overflow-hidden;
+    background-color: hsl(var(--background));
+    background-image: 
+      linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent),
+      linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent);
+    background-size: 80px 80px;
+    background-attachment: fixed;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-foreground/50 backdrop-blur-sm;
+    @apply flex items-center justify-center z-50;
+  }
+
+  .modal-content {
+    @apply bg-card rounded-2xl p-6 max-w-md w-full mx-4;
+    @apply border-2 border-border;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .filter-chip {
+    @apply px-4 py-2 rounded-full text-sm font-medium;
+    @apply border-2 border-border bg-card;
+    @apply transition-all duration-200;
+  }
+
+  .filter-chip.active {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+
+  .filter-chip:not(.active):hover {
+    @apply border-primary/50 text-primary;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+
+  .bg-gradient-cta {
+    background-image: var(--gradient-cta);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+
+  .shadow-cta {
+    box-shadow: var(--shadow-cta);
+  }
+
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Swipe animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes bounce-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes bounce-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-bounce-x {
+  animation: bounce-x 1.5s ease-in-out infinite;
+}
+
+.animate-bounce-y {
+  animation: bounce-y 1.5s ease-in-out infinite;
+}
